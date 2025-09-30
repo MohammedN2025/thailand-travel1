@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Thailand — The Land of Smiles</title>
+    <meta name="description" content="A modern, responsive travel website showcasing Thailand: destinations, culture & food, travel tips, gallery, and useful links." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Light Mode Colors (default) */
+        :root {
+            --bg: #f8fafc;
+            --bg-2: #e2e8f0;
+            --card: #ffffff;
+            --accent: #f5b301;
+            --accent-2: #00a8cc;
+            --text: #1a202c;
+            --muted: #4a5568;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --border: 1px solid #e2e8f0;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --menu-panel-bg: rgba(255, 255, 255, 0.92); /* خلفية فاتحة نصف شفافة */
+            --menu-panel-text: #0b132b;                 /* نص داكن واضح */
+            --menu-panel-border: #e2e8f0;               /* حد فاتح */
+        }
+
+        /* Dark Mode Colors */
+        .dark-mode {
+            --bg: #0b132b;
+            --bg-2: #1c2541;
+            --card: #111827;
+            --accent: #f5b301;
+            --accent-2: #00a8cc;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            --border: 1px solid #ffffff1a;
+            --nav-bg: rgba(11, 19, 43, 0.72);
+            --menu-panel-bg: rgba(11, 19, 43, 0.92);    /* خلفية غامقة نصف شفافة */
+            --menu-panel-text: #f8fafc;                 /* نص أبيض */
+            --menu-panel-border: #ffffff25;             /* حد فاتح شفاف */
+        }
+
+        /* General styles, your original code */
+        :root {
+            --radius: 18px;
+            --radius-sm: 12px;
+            --maxw: 1200px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            margin: 0; 
+            background: var(--bg-2);
+            color: var(--text);
+            font-family: Poppins, system-ui, -apple-system, Segoe UI, Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease; /* Smooth transition */
+        }
+        a { color: inherit; }
+        img { max-width: 100%; display: block; border-radius: var(--radius-sm); }
+
+       /* NAV */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+}
+.dark-mode .nav {
+    border-bottom: 1px solid #ffffff18;
+}
+.nav-inner {
+    max-width: var(--maxw);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+.brand .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #ffd24a);
+    display: grid;
+    place-items: center;
+    color: #111827;
+    font-weight: 800;
+}
+.nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.nav li {
+    display: inline-block; /* Aligns menu items horizontally */
+    margin-left: 20px;
+}
+.nav a {
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    opacity: .9;
+}
+.nav a:hover {
+    background: #00000014;
+}
+.dark-mode .nav a:hover {
+    background: #ffffff14;
+}
+/* The "Menu" button is hidden by default on desktop */
+.menu-btn {
+    display: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+.dark-mode .menu-btn {
+    border: 1px solid #ffffff2a;
+}
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* On smaller screens (mobile), we hide the links and show the "Menu" button */
+@media (max-width: 860px) {
+    .nav ul {
+        display: none; /* أخفِ الروابط على الديسكتوب */
+    }
+    .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .nav ul.is-visible {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 58px;
+        right: 20px;
+        background: var(--menu-panel-bg);         /* استخدم اللون المناسب */
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--menu-panel-border);/* استخدم الحد المناسب */
+    }
+    .nav ul.is-visible a {
+        color: var(--menu-panel-text) !important; /* غيّر لون النص للوضوح */
+    }
+    .nav li {
+        margin: 0;
+    }
+}
+        /* HERO */
+        .hero { position: relative; isolation: isolate; }
+        .hero::before { content: ""; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; z-index: -2; }
+        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0008, #000b); z-index: -1; }
+        .hero-inner { max-width: var(--maxw); margin: auto; padding: 110px 20px 80px; display: grid; gap: 26px; }
+        .kicker { display: inline-flex; align-items: center; gap: 8px; background: #ffffff14; border: 1px solid #ffffff1f; border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+        .kicker {
+    color: #f8fafc; /* نص فاتح أيضاً لشريط الكِيكَر */
+}
+        .hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.08; margin: 6px 0; }
+        .hero h1 {
+    color: #f8fafc; /* نص فاتح ليتباين مع الخلفية الداكنة */
+}
+        .hero p { max-width: 780px; color: #e5e7eb; }
+        .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+        .btn { appearance: none; border: none; border-radius: 14px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+        .btn.gold { background: linear-gradient(135deg, var(--accent), #ffd24a); color: #111827; }
+        .btn.ghost { background: transparent; border: 1px solid #ffffff33; color: var(--text); }
+        .btn.ghost {
+    color: #ffffff !important;    /* نص أبيض واضح */
+    border-color: #ffffff33;      /* نفس درجة حدودك السابقة */
+}
+        /* SECTIONS */
+        section { max-width: var(--maxw); margin: 60px auto; padding: 0 20px; }
+        .section-title { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+        .section-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+        h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0; }
+        .sub { color: var(--muted); margin-top: 6px; }
+
+        /* HIGHLIGHTS */
+        .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: var(--card); border: var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: background-color 0.4s ease, border-color 0.4s ease; }
+        .card h3 { margin: 6px 0 6px; font-size: 1.08rem; }
+        .card p { color: var(--muted); }
+        .icon { width: 24px; height: 24px; display: inline-block; margin-right: 8px; }
+        @media (max-width: 920px) { .highlights { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 620px) { .highlights { grid-template-columns: 1fr; } }
+
+        /* DESTINATIONS */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        @media (max-width: 980px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+        .dest .thumb { aspect-ratio: 16/10; overflow: hidden; }
+        .tag { display: inline-flex; gap: 6px; align-items: center; background: #ffffff14; border: 1px solid #ffffff25; border-radius: 999px; padding: 6px 10px; font-size: .85rem; margin-top: 10px; color: var(--text); }
+        .dark-mode .tag { background: #ffffff14; border: 1px solid #ffffff25; }
+
+        /* CULTURE & FOOD */
+        .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
+        @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+        .list { display: grid; gap: 10px; margin-top: 10px; }
+        .list li { background: var(--bg); border: var(--border); padding: 10px 12px; border-radius: 12px; transition: background-color 0.4s ease, border-color 0.4s ease; }
+        .dark-mode .list li { background: #ffffff0f; border: 1px solid #ffffff1a; }
+
+        /* TIPS */
+        .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        @media (max-width: 1100px) { .tips { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 620px) { .tips { grid-template-columns: 1fr; } }
+
+        /* GALLERY */
+        .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+        .gallery .g { grid-column: span 2; }
+        .gallery .g.tall { grid-row: span 2; }
+        .gallery img { height: 100%; width: 100%; object-fit: cover; }
+        @media (max-width: 1100px) { .gallery { grid-template-columns: repeat(4, 1fr); } .gallery .g { grid-column: span 2; } }
+        @media (max-width: 640px) { .gallery { grid-template-columns: repeat(2, 1fr); } .gallery .g { grid-column: span 1; } }
+
+        /* LINKS */
+        .links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .links a.item { display: flex; align-items: center; gap: 12px; background: var(--card); border: var(--border); padding: 14px 16px; border-radius: 14px; text-decoration: none; transition: background-color 0.4s ease, border-color 0.4s ease; }
+        .links a.item:hover { background: #f1f5f9; }
+        .dark-mode .links a.item { background: #ffffff0f; border: 1px solid #ffffff20; }
+        .dark-mode .links a.item:hover { background: #ffffff19; }
+        @media (max-width: 760px) { .links { grid-template-columns: 1fr; } }
+
+        /* FOOTER */
+        footer { max-width: var(--maxw); margin: 50px auto 30px; padding: 0 20px; color: var(--muted); }
+        .foot { display: flex; justify-content: space-between; gap: 14px; align-items: center; border-top: var(--border); padding-top: 14px; }
+        .dark-mode .foot { border-top: 1px dashed #ffffff25; }
+        .to-top { border: var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+        .dark-mode .to-top { border: 1px solid #ffffff33; }
+        .foot .to-top:hover { background-color: #f1f5f9; }
+        .dark-mode .foot .to-top:hover { background-color: #111827; }
+
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="brand"><div class="logo">TH</div> Thailand Travel</div>
+            <div class="controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰ Menu</button>
+            </div>
+            <ul id="menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#highlights">Highlights</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#culture">Culture & Food</a></li>
+                <li><a href="#tips">Travel Tips</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#links">Useful Links</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-inner">
+            <span class="kicker">🇹🇭 The Land of Smiles</span>
+            <h1>Discover Thailand — temples, islands, street food, and warm hospitality</h1>
+            <p>Plan an unforgettable journey across Bangkok’s glittering palaces, Chiang Mai’s mountain temples, and the crystal‑clear waters of the Andaman Sea. This guide highlights the best places to visit, essential tips, and cultural insights to help you travel smart.</p>
+            <div class="cta">
+                <a href="#destinations" class="btn gold">Explore Destinations</a>
+                <a href="#tips" class="btn ghost">Read Travel Tips</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="highlights">
+        <div class="section-title"><span class="dot"></span><h2>Trip Highlights</h2></div>
+        <p class="sub">A quick snapshot of what makes Thailand special.</p>
+        <div class="highlights">
+            <div class="card">
+                <h3>🏛️ Glittering Temples</h3>
+                <p>Marvel at the Grand Palace, Wat Pho’s reclining Buddha, and riverside Wat Arun at sunset.</p>
+            </div>
+            <div class="card">
+                <h3>🏝️ Tropical Beaches</h3>
+                <p>Island‑hop around Phuket, Krabi, and Koh Phi Phi — limestone cliffs, turquoise water, and powdery sand.</p>
+            </div>
+            <div class="card">
+                <h3>🍜 Legendary Street Food</h3>
+                <p>Pad Thai, green curry, mango sticky rice — best enjoyed at bustling night markets and street stalls.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations">
+        <div class="section-title"><span class="dot"></span><h2>Top Destinations</h2></div>
+        <p class="sub">Mix city energy with serene temples and island time.</p>
+        <div class="grid-3">
+        <article class="card dest">
+            <div class="thumb">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Grand_Palace_Bangkok.jpg"
+                alt="Bangkok skyline and temples (Grand Palace)"
+            />
+            </div>
+            <h3>Bangkok</h3>
+            <p>Thailand’s capital blends royal heritage with modern life — visit the Grand Palace, Wat Pho, and the Chao Phraya riverfront.</p>
+            <span class="tag">City • Temples • Markets</span>
+        </article>
+
+        <article class="card dest">
+            <div class="thumb">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/33/Railay_West_%2831699911521%29.jpg"
+                alt="Phuket & Krabi — Railay Beach long-tail boats"
+            />
+            </div>
+            <h3>Phuket & Krabi</h3>
+            <p>Gateway to the Andaman Sea — discover Phi Phi, Railay Beach, and Phang Nga Bay’s iconic karst towers.</p>
+            <span class="tag">Beaches • Snorkel • Island-hopping</span>
+        </article>
+
+        <article class="card dest">
+            <div class="thumb">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/2/22/Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg"
+                alt="Chiang Mai temple and Yi Peng lanterns"
+            />
+            </div>
+            <h3>Chiang Mai</h3>
+            <p>Northern charm: mountain temples, artisan markets, and ethical elephant sanctuaries. Visit during Yi Peng lantern festival.</p>
+            <span class="tag">Culture • Nature • Crafts</span>
+        </article>
+    </div>
+
+    <section id="culture">
+        <div class="section-title"><span class="dot"></span><h2>Culture & Food</h2></div>
+        <div class="split">
+            <div class="card">
+                <h3>Traditions & Festivals</h3>
+                <ul class="list">
+                <li><strong>Songkran (Thai New Year):</strong> nationwide water festivities each April.</li>
+                <li><strong>Loy Krathong & Yi Peng:</strong> floating offerings and lantern‑lit skies in November.</li>
+                <li><strong>Temple Etiquette:</strong> dress modestly; remove shoes; be respectful around monks.</li>
+                </ul>
+                <h3 style="margin-top:14px">Cuisine</h3>
+                <ul class="list">
+                <li><strong>Street Classics:</strong> Pad Thai, Som Tam (papaya salad), Mango Sticky Rice.</li>
+                <li><strong>Curry Favourites:</strong> Green, Red, and Massaman curries with fragrant jasmine rice.</li>
+                <li><strong>Market Drinks:</strong> Thai iced tea & fresh coconut.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="https://t4.ftcdn.net/jpg/08/93/05/41/360_F_893054119_V3JrGm0yywdc32nKKIMMZ0ycKJfDTiYL.jpg" alt="Thai street food market at night" />
+            </div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="section-title"><span class="dot"></span><h2>Travel Tips</h2></div>
+        <div class="tips">
+            <div class="card"><h3>🗓️ Best Time</h3><p>Cool & dry season from <strong>November to February</strong> offers pleasant weather across most regions.</p></div>
+            <div class="card"><h3>🚇 Getting Around</h3><p>Use BTS/MRT in Bangkok; tuk‑tuks for short hops (agree price first); ferries for river and islands.</p></div>
+            <div class="card"><h3>🙏 Temple Dress Code</h3><p>Cover shoulders & knees; carry a light scarf. Remove shoes before entering temple buildings.</p></div>
+            <div class="card"><h3>💡 Smart & Safe</h3><p>Use official taxis or apps; beware common scams; stay hydrated; carry small cash for markets.</p></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title"><span class="dot"></span><h2>Photo Gallery</h2></div>
+        <p class="sub">Royal palaces, island blues, and night-market vibes.</p>
+        <div class="gallery">
+            <div class="g tall">
+                <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop" alt="Wat Arun at sunset"/>
+            </div>
+            <div class="g">
+                <img src="https://www.internationalcitizens.com/wp-content/uploads/bb-plugin/cache/ladies-who-moved-abroad-to-thailand-MS2QVJZKDR-scaled-panorama-d31b8543b199090d27ba844dbe755b80-ahkzodq01mpt.jpg" alt="ladies-who-moved-abroad-to-thailand"/>
+            </div>
+            <div class="g">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Grand_Palace_Bangkok.jpg" alt="Grand Palace Bangkok"/>
+            </div>
+            <div class="g tall">
+                <img src="https://brideswithoutborders.com/wp-content/uploads/2019/11/pansea-beach_thailand.jpg" alt="Railay cliffs"/>
+            </div>
+            <div class="g">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=1200&auto=format&fit=crop" alt="Thai curry"/>
+            </div>
+            <div class="g">
+                <img src="https://www.gannett-cdn.com/-mm-/3abcbee34a5e1bcc5145b009547f6b74a126bc49/c=288-0-3432-2364/local/-/media/2016/02/12/USATODAY/USATODAY/635908723503142355-N100412-THAI10-PG-HORIZONTAL-30652227.JPG?width=2560" alt="Songkran-Festival-with-Aleenta-Phuket"/>
+            </div>
+        </div>
+    </section>
+
+    <section id="links">
+        <div class="section-title"><span class="dot"></span><h2>Useful Links</h2></div>
+        <div class="links">
+            <a class="item" href="https://www.tourismthailand.org/" target="_blank" rel="noopener">🇹🇭 Official Tourism Authority of Thailand</a>
+            <a class="item" href="https://www.gov.uk/foreign-travel-advice/thailand" target="_blank" rel="noopener">🛡️ UK Foreign Travel Advice — Thailand</a>
+            <a class="item" href="https://www.bangkok.com/" target="_blank" rel="noopener">🗺️ Bangkok City Guide</a>
+            <a class="item" href="https://www.phuket.com/" target="_blank" rel="noopener">🏝️ Phuket Guide</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="foot">
+            <p>© 2025 Thailand Travel Project — Glasgow Clyde College</p>
+            <a class="to-top" href="#hero">↑ Back to top</a>
+        </div>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle
+        const btn = document.getElementById('menuBtn');
+        const menu = document.getElementById('menu');
+        btn?.addEventListener('click', () => {
+            const isMenuVisible = menu.classList.toggle('is-visible');
+            btn.textContent = isMenuVisible ? '✕ Close' : '☰ Menu';
+        });
+
+        // Dark mode toggle
+        const toggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        // Check for saved theme preference
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleBtn.textContent = '☀️';
+        }
+
+        // Add event listener for the toggle button
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            let theme = 'light';
+            if (document.body.classList.contains('dark-mode')) {
+                theme = 'dark';
+                toggleBtn.textContent = '☀️';
+            } else {
+                toggleBtn.textContent = '🌙';
+            }
+            localStorage.setItem('theme', theme);
+        });
+    </script>
+</body>
+</html>
